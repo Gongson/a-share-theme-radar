@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070d18" />
+  <meta name="description" content="行业与概念热点雷达：基于 43 项日频盘面指标与 5–20 个交易日窗口，拆解相对强度、参与广度、成交关注、龙头接力、持续性与拥挤风险。" />
+  <title>行业热点雷达 · 行业与概念题材</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1526'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ffb45c' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2355e3d1' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffb45c'/%3E%3Cpath d='M32 6v9M32 49v9M6 32h9M49 32h9' stroke='%23ffb45c' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="行业热点雷达首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd28a" />
+                <stop offset="0.5" stop-color="#ff9a63" />
+                <stop offset="1" stop-color="#6fe6d5" />
+              </linearGradient>
+            </defs>
+            <circle cx="22" cy="22" r="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" />
+            <circle cx="22" cy="22" r="14" fill="none" stroke="rgba(255,180,92,.55)" stroke-width="1.2" stroke-dasharray="2 4" />
+            <circle cx="22" cy="22" r="8" fill="none" stroke="rgba(94,231,212,.55)" stroke-width="1.2" />
+            <path d="M22 6v14M22 24v14M6 22h14M24 22h14" stroke="rgba(255,214,160,.7)" stroke-width="1.1" />
+            <circle cx="26" cy="18" r="2.4" fill="url(#brandGrad)" stroke="#08101d" stroke-width="1" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>热点雷达</strong>
+          <small>HOTSPOT RADAR</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="页面导航">
+        <a href="#overview">总览</a>
+        <a href="#ranking">热点榜</a>
+        <a href="#matrix">热点矩阵</a>
+        <a href="#indicators">指标明细</a>
+        <a href="#method">方法</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="mode-badge" id="modeBadge"><i></i><span id="modeText">载入中</span></span>
+        <span class="asof-pill"><span class="asof-label">数据截至</span><span id="asOfTop">—</span></span>
+        <button class="refresh-btn" id="refreshBtn" type="button" title="重新读取看板快照" aria-label="重新读取看板快照">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 7.2A6.2 6.2 0 1 0 16.2 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 4.2v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>A-SHARE · TOP-DOWN · INDUSTRY &amp; THEME</div>
+        <h1>行业<span>热点</span>雷达</h1>
+        <p class="hero-lead">从大盘到行业、从行业到题材。用 43 项日频盘面指标，把“谁在涨、涨得广不广、有没有量、有没有龙头、能持续多久、是否拥挤”拆开看。</p>
+        <div class="hero-tags" aria-label="指标类别">
+          <span>相对强度</span><span>参与广度</span><span>成交关注</span><span>龙头与接力</span><span>持续性</span><span>拥挤与风险</span>
+        </div>
+        <div class="hero-note">
+          <span class="pulse-dot"></span>
+          <span id="heroNoteText">正在载入真实市场快照…</span>
+        </div>
+      </div>
+
+      <aside class="state-card" id="stateCard">
+        <div class="state-card-top">
+          <span class="mini-label">CURRENT FOCUS</span>
+          <span class="state-badge" id="stateTone">· · ·</span>
+        </div>
+        <h2 id="stateTitle">正在计算…</h2>
+        <p class="state-tagline" id="stateTagline">—</p>
+        <p class="state-summary" id="stateSummary">—</p>
+        <div class="state-meta">
+          <div><span>数据日期</span><strong id="asOfMain">—</strong></div>
+          <div><span>当前观察池</span><strong id="universeText">—</strong></div>
+          <div><span>数据源</span><strong id="sourceLabel">—</strong></div>
+        </div>
+        <div class="state-compass" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.07)" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,180,92,.22)" stroke-dasharray="1 7" />
+            <circle cx="100" cy="100" r="54" fill="none" stroke="rgba(85,227,209,.2)" />
+            <circle cx="100" cy="100" r="34" fill="none" stroke="rgba(127,169,255,.17)" />
+            <path d="M100 30 L107 100 L100 170 L93 100 Z" fill="rgba(255,180,92,.16)" />
+            <path d="M30 100 L100 93 L170 100 L100 107 Z" fill="rgba(85,227,209,.12)" />
+            <circle cx="100" cy="100" r="3" fill="#ffb45c" />
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <section class="score-strip six" id="scoreStrip" aria-label="当前焦点维度评分"></section>
+
+    <section class="section" id="ranking">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>HOTSPOT RANKING · PARAMETER LAB</div>
+          <h2>热点榜：用你的权重重新排序</h2>
+          <p class="section-sub">默认采用 V1.1 的五维权重与确认门槛。权重、门槛、周期池、最小成分数和主题簇显示都在浏览器端实时重算；这些调整不回写服务器。</p>
+        </div>
+        <div class="section-head-badge"><span class="mini-label">CORE</span><strong>43<small> 项指标</small></strong><em>新闻层 12 项待接入</em></div>
+      </div>
+
+      <section class="panel lab-panel" aria-label="参数实验室">
+        <div class="panel-head lab-head">
+          <div>
+            <div class="panel-title"><span class="panel-index">LAB</span>参数实验室</div>
+            <div class="panel-sub">研究用的“如果权重/门槛变了会怎样”，不是交易信号</div>
+          </div>
+          <span class="panel-chip tone-neutral" id="effectiveWeightsText">V1.1 权重</span>
+        </div>
+
+        <div class="lab-top">
+          <div class="lab-field">
+            <div class="field-label">观察池 <span>行业与题材分别排名</span></div>
+            <div class="chip-row" id="universeTabs" role="tablist" aria-label="观察池切换"></div>
+          </div>
+          <div class="lab-field">
+            <div class="field-label">权重预设 <span>可再手动微调</span></div>
+            <div class="chip-row" id="presetButtons"></div>
+          </div>
+        </div>
+
+        <div class="lab-columns">
+          <div class="lab-block">
+            <div class="field-label">五维权重 <span>自动归一化，只影响 Hot</span></div>
+            <div class="weight-grid" id="weightGrid"></div>
+          </div>
+          <div class="lab-block">
+            <div class="field-label">确认门槛 <span>拖动后即时更新“确认热点”</span></div>
+            <div class="threshold-grid" id="thresholdGrid"></div>
+          </div>
+        </div>
+
+        <div class="lab-bottom">
+          <p class="lab-note"><b>口径提醒：</b>Hot 只反映当前权重合成的相对热度；确认条件另外检查 S^R / S^B / S^A / S^P、残余超额、正超额窗口与量价配合。C 是拥挤风险，不进入 Hot。</p>
+          <button class="ghost-btn" id="resetControls" type="button">恢复 V1.1 默认</button>
+        </div>
+      </section>
+
+      <div class="rank-toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.5 12.5 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索题材 / 行业，如 机器人、稀土、银行…" autocomplete="off" />
+        </label>
+        <label class="check-pill"><input id="onlyConfirmed" type="checkbox" />只看确认热点</label>
+        <label class="check-pill"><input id="onlyClusterMain" type="checkbox" checked />只看主题簇主</label>
+        <label class="check-pill"><input id="onlyReliable" type="checkbox" checked />只看可靠样本</label>
+        <label class="mini-select"><span>排序</span>
+          <select id="sortBy" aria-label="排序方式">
+            <option value="hot">Hot 综合热度</option>
+            <option value="sr">相对强度 S^R</option>
+            <option value="sb">扩散健康 S^B</option>
+            <option value="sa">成交关注 S^A</option>
+            <option value="sl">龙头接力 S^L</option>
+            <option value="sp">持续性 S^P</option>
+            <option value="e5">5日超额 E5</option>
+            <option value="c">拥挤风险 C</option>
+          </select>
+        </label>
+        <label class="mini-select"><span>展示</span>
+          <select id="topN" aria-label="展示数量">
+            <option value="10">Top 10</option>
+            <option value="20" selected>Top 20</option>
+            <option value="30">Top 30</option>
+            <option value="50">Top 50</option>
+            <option value="100">Top 100</option>
+            <option value="all">全部</option>
+          </select>
+        </label>
+        <label class="member-filter"><span>最小有效成分</span><input id="minMembers" type="range" min="8" max="40" step="1" value="8" /><b id="minMembersLabel">8</b></label>
+      </div>
+
+      <section class="panel rank-panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title"><span class="panel-index">01</span>热点排行榜</div>
+            <div class="panel-sub" id="rankSub">概念题材 · 按 Hot 排序</div>
+          </div>
+          <span class="panel-chip tone-neutral" id="rankCount">—</span>
+        </div>
+        <div class="table-wrap">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>#</th><th>方向 / 题材</th><th>状态</th><th>Hot</th><th>S^R</th><th>S^B</th><th>S^A</th><th>S^L</th><th>S^P</th><th>C 风险</th><th>5日超额</th><th>成分</th>
+              </tr>
+            </thead>
+            <tbody id="rankBody"></tbody>
+          </table>
+        </div>
+        <p class="panel-note" id="rankNote">点击任意一行，上面的焦点卡、矩阵、龙头与 43 项指标会联动更新。</p>
+      </section>
+    </section>
+
+    <section class="section" id="matrix">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>STRUCTURE &amp; FOCUS</div>
+          <h2>热度之外，再看扩散与拥挤</h2>
+          <p class="section-sub">横轴看相对强度，纵轴看扩散健康，气泡大小看综合热度，颜色看当前状态。右上角是“强且广”，右下角是“强但窄”，最上方不一定最健康。</p>
+        </div>
+      </div>
+
+      <div class="section-grid matrix-grid">
+        <div class="panel leaderboard-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><span class="panel-index">02</span>热度前列</div>
+              <div class="panel-sub" id="topBarsSub">当前观察池 · 综合热度 Hot</div>
+            </div>
+            <span class="panel-chip tone-neutral" id="topBarsCount">—</span>
+          </div>
+          <div class="hbar-list" id="topBars"></div>
+          <p class="panel-note">同一主题簇只显示主标签；开启“只看主题簇主”时，热榜、矩阵与指标明细使用同一份观察池。</p>
+        </div>
+
+        <div class="panel matrix-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><span class="panel-index">03</span>相对强度 × 扩散健康</div>
+              <div class="panel-sub" id="matrixSub">S^R · S^B · 气泡大小 = Hot</div>
+            </div>
+            <span class="panel-chip tone-neutral" id="matrixChip">—</span>
+          </div>
+          <div class="matrix-wrap" id="matrixWrap">
+            <div id="matrixSvg"></div>
+            <div class="chart-tooltip matrix-tip" id="matrixTip" hidden></div>
+          </div>
+          <div class="chart-foot">
+            <span><i class="legend-dot" style="background:#5ee7d4"></i>确认且不极端拥挤</span>
+            <span><i class="legend-dot" style="background:#ffb45c"></i>升温 / 龙头 / 单体驱动</span>
+            <span><i class="legend-dot" style="background:#ff5f73"></i>高潮 / 拥挤 / 退潮</span>
+          </div>
+          <p class="panel-note" id="matrixNote">虚线为当前确认门槛：S^R 与 S^B。仅用于相对比较；拥挤风险 C 另见排行榜。</p>
+        </div>
+      </div>
+
+      <div class="section-grid two-col focus-grid">
+        <div class="panel leaders-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><span class="panel-index">04</span>焦点透视 · 龙头与跟随</div>
+              <div class="panel-sub" id="focusSub">点击排行榜切换</div>
+            </div>
+            <span class="panel-chip tone-neutral" id="focusStateChip">—</span>
+          </div>
+          <div class="leader-grid" id="leadersBody"></div>
+          <p class="panel-note">龙头按 5 日相对超额排序，最多展示 5 只；仅展示当前有效成分，不代表推荐。</p>
+        </div>
+
+        <div class="panel spark-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><span class="panel-index">05</span>20 日相对强度轨迹</div>
+              <div class="panel-sub" id="sparkSub">E5 = 5 日累计收益 − 全 A 等权基准</div>
+            </div>
+            <span class="panel-chip tone-neutral" id="sparkChip">—</span>
+          </div>
+          <div class="spark-chart" id="sparkChart"></div>
+          <p class="panel-note" id="sparkNote">更新权重不会改变历史 E5；它展示“近期相对强度是否持续”。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="indicators">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>INDICATOR EXPLORER · 43 CORE METRICS</div>
+          <h2>把热点拆成 43 项指标</h2>
+          <p class="section-sub">每个分项先转为同类型横截面分位；颜色表达方向与风险属性。行业只展示适用项，概念题材展示 43 项；第 7 类新闻层暂为预留。</p>
+        </div>
+        <div class="selected-mini">
+          <span class="mini-label">CURRENT OBJECT</span>
+          <strong id="indicatorSelected">—</strong>
+        </div>
+      </div>
+      <div class="filter-bar" id="indicatorFilter" role="tablist" aria-label="指标类别筛选"></div>
+      <div class="indicator-groups" id="indicatorGroups"></div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>METHODOLOGY &amp; DATA STATUS</div>
+          <h2>把 43 个指标拆成六个问题</h2>
+          <p class="section-sub">热度、扩散、关注、龙头、持续与风险分开看；Hot 只是综合热度排序，确认条件是另一道门槛。</p>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <span class="method-no">01</span>
+          <h3>统一口径</h3>
+          <p>当前快照用 <b>260 个交易日</b>的真实行情，近期主题信号集中在 <b>5 / 10 / 20 日</b>窗口。横截面 Q 在同一观察池内计算；历史分位 P 只用于 P_vhist（拥挤风险的一环）。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-no">02</span>
+          <h3>六类证据 → 五个分项</h3>
+          <p><b>S^R</b> 相对强度、<b>S^B</b> 扩散健康、<b>S^A</b> 成交关注、<b>S^L</b> 龙头接力、<b>S^P</b> 持续性。默认 Hot = 0.35·R + 0.25·B + 0.20·A + 0.10·L + 0.10·P；<b>C</b> 拥挤风险独立输出，不进入 Hot。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-no">03</span>
+          <h3>确认与状态</h3>
+          <p>确认需同时满足 <b>S^R≥70、S^B≥55、S^A≥50、S^P≥50、E^−k&gt;0、正超额窗口≥2、量价配合</b>。行业不强制涨停/连板；题材新增接力模块。C≥80 时标为“高潮 / 拥挤”。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-no">04</span>
+          <h3>样本与概念治理</h3>
+          <p>行业用申万一级/二级时点成分；概念用东方财富概念当前成分 + 最近 25 个交易日每日快照。剔除明显的行情筛选器、持仓统计与纯风格标签，按成分交并比 ≥0.5 聚类，默认只显示簇主。</p>
+        </div>
+        <div class="method-card news-method-card">
+          <span class="method-no">05</span>
+          <h3>新闻冲击层 · 预留</h3>
+          <p>V1.1 的第 7 类为“文章 → 事件 → 股票 → 行业/题材”，包含事件去重、来源可信度、交易日对齐、去重求和与标准化。它需要外部新闻/公告/研报与标注管线；<b>本快照尚未接入，12 项不进入看板计算</b>。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-no">06</span>
+          <h3>当前限制</h3>
+          <p>概念 P_vhist 的 250 日历史采用当前成分回看，存在成分漂移；行业 P_vhist 使用 PIT。涨跌停/炸板来自 limit_list_d，其他指标包含 ST，未单独剔除上市首日；新闻层未接入。</p>
+        </div>
+      </div>
+      <div class="data-strip" id="dataStrip">
+        <div class="data-strip-head">
+          <div>
+            <div class="mini-label">DATA STATUS</div>
+            <h3 id="dataSourceTitle">—</h3>
+          </div>
+          <span class="data-status-badge" id="dataStatusBadge">—</span>
+        </div>
+        <div class="data-strip-body" id="dataStripBody"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">热点雷达 · HOTSPOT RADAR</div>
+      <p>本页面为行业、概念与题材情绪结构研究工具，不构成任何投资建议。市场有风险，决策需独立判断。</p>
+      <p class="footer-meta" id="footerMeta"></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script id="initial-data" type="application/json">__INITIAL_DATA__</script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
