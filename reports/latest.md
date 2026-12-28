@@ -1,6 +1,6 @@
 # 行业热点雷达日报 · 2026-12-28
 
-**生成时间：** 2026-12-29 01:14:34（Asia/Shanghai）  
+**生成时间：** 2026-12-29 01:37:57（Asia/Shanghai）  
 **在线看板：** [https://gongson.github.io/a-share-theme-radar/](https://gongson.github.io/a-share-theme-radar/)
 
 > 自动更新：每天北京时间 07:00。日期截止规则为北京时间 21:00 后取当日，否则取前一自然日；管线随后回退到最近有日线数据的交易日，因此周末与节假日会沿用上一个交易日快照。
