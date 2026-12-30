@@ -1,18 +1,7 @@
 name: Daily theme radar
 
 on:
-  schedule:
-    # GitHub Actions cron is UTC. 23:00 UTC = 07:00 Asia/Shanghai (next date).
-    - cron: "0 23 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "pipeline/**"
-      - "public/**"
-      - "server.mjs"
-      - "package.json"
-      - ".github/workflows/daily-pages.yml"
 
 permissions:
   contents: write
